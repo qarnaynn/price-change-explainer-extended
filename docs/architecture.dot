@@ -1,0 +1,39 @@
+digraph G {
+  rankdir=LR;
+  node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=11];
+  edge [fontname="Helvetica", fontsize=9];
+
+  subgraph cluster_legacy {
+    label="Legacy (read only, not touched)"; style=filled; color="#e5e5e5"; fontname="Helvetica";
+    sap [label="SAP\n(display only)", fillcolor="#bdbdbd"];
+    exp [label="exports/\nSAP files", fillcolor="#d0d0d0"];
+    xl [label="company_files/\nprice lists + old BOM", fillcolor="#d0d0d0"];
+    sap -> exp [label="export"];
+  }
+
+  subgraph cluster_new {
+    label="New layer (this repo)"; style=filled; color="#e3f0ff"; fontname="Helvetica";
+    imp [label="Import\n(read only, re-runnable)", fillcolor="#9ec9ff"];
+    db [label="SQLite\nexact decimals\naudit trail (append only)", shape=cylinder, fillcolor="#9ec9ff"];
+    app [label="Nuxt app\nroles + checks + rate limits", fillcolor="#9ec9ff"];
+    ai [label="AI wording\n(server only, checked, capped)", fillcolor="#9ec9ff"];
+    csv [label="SAP upload file\n(CSV export)", fillcolor="#9ec9ff"];
+  }
+
+  sup [label="Supplier\nsubmits price + reason", shape=oval, fillcolor="#ffffff"];
+  im [label="Item manager\napproves / rejects", shape=oval, fillcolor="#ffffff"];
+  pr [label="Procurement\nre-cost + explain", shape=oval, fillcolor="#ffffff"];
+  ad [label="Admin\naccounts, import, backup", shape=oval, fillcolor="#ffffff"];
+  llm [label="LLM API", shape=box, fillcolor="#ffe6a8"];
+
+  exp -> imp [label="re-export also confirms\nprices are now in SAP", color="#cc0000", fontcolor="#cc0000"];
+  xl -> imp;
+  imp -> db [label="flags unknowns,\nnever drops"];
+  sup -> app; im -> app; pr -> app; ad -> app;
+  app -> db;
+  app -> ai [label="changed items only"];
+  ai -> llm [label="HTTPS"];
+  app -> csv [label="approved prices"];
+  csv -> im [label="download", style=dashed];
+  im -> sap [label="loads into SAP", style=dashed];
+}

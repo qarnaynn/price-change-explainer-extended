@@ -1,0 +1,54 @@
+{
+  "name": "price-change-explainer-extended",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "author": "Mohammad Zulqarnain bin Ab Rashid",
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "scripts": {
+    "dev": "nuxt dev",
+    "build": "nuxt build",
+    "start": "node .output/server/index.mjs",
+    "postinstall": "nuxt prepare",
+    "lint": "eslint .",
+    "typecheck": "vue-tsc -b --noEmit",
+    "test": "node scripts/run-tests.mjs",
+    "test:unit": "vitest run --project unit",
+    "test:e2e": "vitest run --project e2e",
+    "loadtest": "node scripts/loadtest.mjs",
+    "backup": "node scripts/backup.mjs",
+    "restore": "node scripts/restore.mjs",
+    "audit:prod": "npm audit --omit=dev --audit-level=high"
+  },
+  "dependencies": {
+    "bcryptjs": "^3.0.3",
+    "better-sqlite3": "^13.2.0",
+    "decimal.js": "^10.6.0",
+    "read-excel-file": "^9.3.24",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "@types/better-sqlite3": "^9.6.0",
+    "@types/node": "^26.6.11",
+    "axe-core": "^4.14.1",
+    "eslint": "^10.16.0",
+    "eslint-plugin-vue": "^10.13.0",
+    "nuxt": "^4.7.1",
+    "playwright": "^1.65.2",
+    "typescript": "^6.0.3",
+    "typescript-eslint": "^8.74.0",
+    "vitest": "^5.1.2",
+    "vue": "^3.5.47",
+    "vue-eslint-parser": "^10.5.1",
+    "vue-router": "^5.6.1",
+    "vue-tsc": "^3.4.0"
+  },
+  "overrides": {
+    "tar": "^8.0.2",
+    "minimatch": "^10.0.0"
+  }
+}
