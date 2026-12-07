@@ -99,7 +99,7 @@ end;
 
 procedure CurStepChanged(CurStep: TSetupStep);
 var
-  Tmp, Out, Cmd: String;
+  Tmp, OutFile, Cmd: String;
   Code: Integer;
   Hash: AnsiString;
 begin
@@ -107,16 +107,16 @@ begin
   begin
     if FileExists(ExpandConstant('{commonappdata}\SupplierPrice\settings.env')) then Exit;
     Tmp := ExpandConstant('{tmp}\pw.txt');
-    Out := ExpandConstant('{tmp}\hash.txt');
+    OutFile := ExpandConstant('{tmp}\hash.txt');
     SaveStringToFile(Tmp, AdminPage.Values[1], False);
-    Cmd := '/C ""' + ExpandConstant('{app}\node.exe') + '" "' + ExpandConstant('{app}\scripts\hash-password.mjs') + '" "' + Tmp + '" > "' + Out + '""';
+    Cmd := '/C ""' + ExpandConstant('{app}\node.exe') + '" "' + ExpandConstant('{app}\scripts\hash-password.mjs') + '" "' + Tmp + '" > "' + OutFile + '""';
     if not Exec(ExpandConstant('{cmd}'), Cmd, ExpandConstant('{app}'), SW_HIDE, ewWaitUntilTerminated, Code) or (Code <> 0) then
     begin
       MsgBox('Could not prepare the administrator password. Nothing was saved.', mbError, MB_OK);
       Exit;
     end;
-    if LoadStringFromFile(Out, Hash) then WriteSettings(Trim(String(Hash)));
+    if LoadStringFromFile(OutFile, Hash) then WriteSettings(Trim(String(Hash)));
     DeleteFile(Tmp);
-    DeleteFile(Out);
+    DeleteFile(OutFile);
   end;
 end;
