@@ -5,7 +5,9 @@ AI prices per 1M tokens (checked 5 Dec 2026 at developers.openai.com/api/docs/pr
 | Model | Input | Output |
 | --- | --- | --- |
 | gpt-6-luna (default) | $0.10 | $0.50 |
-| gpt-5.4-mini (compare) | $0.75 | $4.50 |
+| gpt-4.1-mini (compare) | $0.40 | $1.60 |
+
+gpt-4.1-mini price from LiteLLM's price table. I planned gpt-5.4-mini as the compare model but my API project has no access to it.
 
 ## AI per question
 
@@ -14,16 +16,18 @@ The payload is the same shape as Scenario 1 plus submission ids, so I reuse its 
 | Model | Per question |
 | --- | --- |
 | gpt-6-luna | 5,500 × 0.10/1M + 1,200 × 0.50/1M = **$0.0012** |
-| gpt-5.4-mini | 5,500 × 0.75/1M + 1,200 × 4.50/1M = **$0.0095** |
+| gpt-4.1-mini | 5,500 × 0.40/1M + 1,200 × 1.60/1M = **$0.0041** |
 
-400 questions a month: **about USD 0.50** on gpt-6-luna, about USD 3.80 on gpt-5.4-mini. The app stops calling the AI at `AI_DAILY_CAP_USD` (default 2), so the worst day is capped. Without a key the cost is zero.
+400 questions a month: **about USD 0.50** on gpt-6-luna, about USD 1.64 on gpt-4.1-mini. The app stops calling the AI at `AI_DAILY_CAP_USD` (default 2), so the worst day is capped. Without a key the cost is zero.
 
-The real tokens and cost of every call are in the `ai_calls` table and `logs/ai_runs.jsonl`. Fill in after the real-model run (see evaluation.md):
+The real tokens and cost of every call are in the `ai_calls` table and `logs/ai_runs.jsonl`. From the real-model run on 7 Dec 2026 (6 questions per model, see evaluation.md; copy of the log in `logs/eval_ai_runs.jsonl`):
 
 | Model | avg tokens in | avg tokens out | avg cost from log |
 | --- | --- | --- | --- |
-| gpt-6-luna | _from log_ | _from log_ | _from log_ |
-| gpt-5.4-mini | _from log_ | _from log_ | _from log_ |
+| gpt-6-luna | 3,430 | 1,897 | $0.0013 |
+| gpt-4.1-mini | 3,431 | 708 | $0.0025 |
+
+Input is smaller than the 5,500 I reused from Scenario 1, so the estimate above is on the safe side. At 400 questions a month that is about USD 0.52 on gpt-6-luna and USD 1.00 on gpt-4.1-mini.
 
 ## Running the system
 

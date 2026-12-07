@@ -11,7 +11,9 @@ Suppliers today email a new price, the item manager retypes it in Excel and then
 
 ## Demo
 
-https://github.com/user-attachments/assets/REPLACE-WITH-VIDEO-LINK
+[![Scenario 2 demo video](https://img.youtube.com/vi/2iphNHTxjUI/hqdefault.jpg)](https://youtu.be/2iphNHTxjUI)
+
+Watch on YouTube: https://youtu.be/2iphNHTxjUI (2 min: supplier submits → item manager approves → export file for SAP → procurement re-cost + AI → admin and audit log)
 
 ## Why the company should adopt this layer (short)
 
@@ -136,7 +138,7 @@ About 10 minutes saved per submission, **~80%**. For 290 submissions that is rou
 
 ## Tests
 
-`npm test` runs 62 unit tests and one end-to-end journey (16 steps: sign-in, forced password change, role walls, supplier isolation, submit, approve, export, re-cost, audit, lockout, backup). CI runs lint, typecheck, build, tests and audit. Capacity: 20 users, p95 16 ms, see [docs/capacity.md](docs/capacity.md).
+`npm test` runs 62 unit tests and one end-to-end journey (16 steps: sign-in, forced password change, role walls, supplier isolation, submit, approve, export, re-cost, audit, lockout, backup). CI runs lint, typecheck, build, tests and audit. Capacity: 20 users, p95 21 ms, see [docs/capacity.md](docs/capacity.md).
 
 ## Other docs
 

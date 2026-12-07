@@ -1,0 +1,12 @@
+{"label":"luna","product":"200001","date":"2027-03-01","status":200,"source":"ai","items":12,"cited":7,"fallbackReason":null,"latencyMs":16310}
+{"label":"luna","product":"200001","date":"2027-06-01","status":200,"source":"ai","items":12,"cited":7,"fallbackReason":null,"latencyMs":16372}
+{"label":"luna","product":"200004","date":"2027-03-01","status":200,"source":"ai","items":15,"cited":0,"fallbackReason":null,"latencyMs":6226}
+{"label":"luna","product":"200004","date":"2027-06-01","status":200,"source":"ai","items":15,"cited":10,"fallbackReason":null,"latencyMs":16198}
+{"label":"luna","product":"200008","date":"2027-03-01","status":200,"source":"ai","items":15,"cited":0,"fallbackReason":null,"latencyMs":6857}
+{"label":"luna","product":"200008","date":"2027-06-01","status":200,"source":"ai","items":15,"cited":0,"fallbackReason":null,"latencyMs":6748}
+{"label":"mini","product":"200001","date":"2027-03-01","status":200,"source":"ai","items":12,"cited":12,"fallbackReason":null,"latencyMs":13089}
+{"label":"mini","product":"200001","date":"2027-06-01","status":200,"source":"ai","items":12,"cited":12,"fallbackReason":null,"latencyMs":15352}
+{"label":"mini","product":"200004","date":"2027-03-01","status":200,"source":"ai","items":15,"cited":14,"fallbackReason":null,"latencyMs":14542}
+{"label":"mini","product":"200004","date":"2027-06-01","status":200,"source":"ai","items":15,"cited":14,"fallbackReason":null,"latencyMs":14546}
+{"label":"mini","product":"200008","date":"2027-03-01","status":200,"source":"ai","items":15,"cited":15,"fallbackReason":null,"latencyMs":14103}
+{"label":"mini","product":"200008","date":"2027-06-01","status":200,"source":"ai","items":15,"cited":15,"fallbackReason":null,"latencyMs":15468}
