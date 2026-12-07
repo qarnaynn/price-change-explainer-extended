@@ -6,7 +6,9 @@ on:
 
 jobs:
   windows-installer:
-    runs-on: windows-latest
+    # windows-latest now ships VS 2026 only, which node-gyp 11 can't find,
+    # and better-sqlite3 has to compile. windows-2022 has VS 2022.
+    runs-on: windows-2022
     permissions:
       contents: write
     steps:
