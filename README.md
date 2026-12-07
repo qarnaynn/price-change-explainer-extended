@@ -15,7 +15,7 @@ Suppliers today email a new price, the item manager retypes it in Excel and then
 
 Watch on YouTube: https://youtu.be/2iphNHTxjUI (2 min: supplier submits → item manager approves → export file for SAP → procurement re-cost + AI → admin and audit log)
 
-## Why the company should adopt this layer (short)
+## Why the company should adopt this layer
 
 Scenario 1 can only explain what someone already typed. About 30 of the 2026 price rows have blank or "price up" remarks, and no tool can fix that afterwards. The only cheap fix is to catch the reason **at the moment the price is given**, from the person who knows it: the supplier.
 
